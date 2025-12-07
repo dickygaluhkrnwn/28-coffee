@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 // 1. Setup Font Sans (Inter)
@@ -34,6 +35,7 @@ export default function RootLayout({
         className={`${inter.variable} ${playfair.variable} antialiased bg-coffee-950 text-cream-50 font-sans`}
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );
