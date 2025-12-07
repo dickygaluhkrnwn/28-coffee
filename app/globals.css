@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* --- CUSTOM COLORS --- */
+  
+  /* Primary: Coffee Dark Brown */
+  --color-coffee-50: #f9f7f6;
+  --color-coffee-100: #f0ebe8;
+  --color-coffee-200: #e0d6d1;
+  --color-coffee-300: #cabbad;
+  --color-coffee-400: #ac907d;
+  --color-coffee-500: #927360;
+  --color-coffee-600: #75594a;
+  --color-coffee-700: #61483e;
+  --color-coffee-800: #4a3b32;
+  --color-coffee-900: #3d312a;
+  --color-coffee-950: #231b17;
+
+  /* Secondary: Cream/Warm White */
+  --color-cream-50: #fdfbf7;
+  --color-cream-100: #f7f1e6;
+  --color-cream-200: #efe2cc;
+  --color-cream-300: #e4cdad;
+  --color-cream-400: #d6b38a;
+  --color-cream-500: #cb9a6c;
+  --color-cream-600: #bf8055;
+  --color-cream-700: #9f6542;
+  --color-cream-800: #84533a;
+  --color-cream-900: #6b4533;
+  --color-cream-950: #392319;
+
+  /* Accent: Gold */
+  --color-gold-50: #fbf9eb;
+  --color-gold-100: #f6f0cb;
+  --color-gold-200: #efe09a;
+  --color-gold-300: #e6cc64;
+  --color-gold-400: #dfb538;
+  --color-gold-500: #d49a1d;
+  --color-gold-600: #b67a16;
+  --color-gold-700: #915a13;
+  --color-gold-800: #784815;
+  --color-gold-900: #663c16;
+  --color-gold-950: #3b2009;
+
+  /* --- FONTS --- */
+  /* Kita mapping variabel CSS font Next.js ke utility tailwind */
+  --font-serif: var(--font-playfair), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Base Styles */
+:root {
+  --foreground-rgb: 74, 59, 50; /* coffee-800 */
+  --background-rgb: 253, 251, 247; /* cream-50 */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --foreground-rgb: 247, 241, 230; /* cream-100 */
+    --background-rgb: 35, 27, 23; /* coffee-950 */
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-rgb));
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-gold-500);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-coffee-100);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-coffee-400);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-coffee-500);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Glassmorphism Classes (Manual karena @apply kadang strict di v4) */
+  .glass-dark {
+    backdrop-filter: blur(12px);
+    background-color: rgba(35, 27, 23, 0.8); /* coffee-950 with opacity */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+
+  .glass-light {
+    backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  }
 }
